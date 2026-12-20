@@ -99,7 +99,3 @@ python3 -m pyftpdlib -p 21 -w -d /tmp/ftp_root
 ```
 
 Или через `vsftpd` с конфигом из `vsftpd.conf.example`.
-
-## Лицензия
-
-MIT
