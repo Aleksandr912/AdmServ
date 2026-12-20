@@ -1,0 +1,15 @@
+[Unit]
+Description=ebpf_exporter for Lab 3
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/ebpf_exporter \
+  --config.dir=/opt/lab3/exporter \
+  --config.names=fork_count \
+  --web.listen-address=:9435
+Restart=always
+AmbientCapabilities=CAP_BPF CAP_PERFMON
+CapabilityBoundingSet=CAP_BPF CAP_PERFMON
+
+[Install]
+WantedBy=multi-user.target
