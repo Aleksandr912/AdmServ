@@ -1,0 +1,6 @@
+# bpftrace -e 'tracepoint:sched:sched_process_fork { @fork_count = count(); }
+# interval:s:8 { exit(); }'
+Attaching 2 probes...
+@fork_count: 37
+
+duration=8 fork_count=37
