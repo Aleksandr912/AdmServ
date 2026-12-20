@@ -1,0 +1,16 @@
+[Unit]
+Description=Lab 1: archive directory and upload to first FTP in subnet
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=backup
+Group=backup
+EnvironmentFile=/etc/backup.env
+ExecStart=/opt/lab1/backup.sh /srv/data 192.168.1.0/24
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
