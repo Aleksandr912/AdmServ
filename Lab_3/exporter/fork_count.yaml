@@ -1,0 +1,13 @@
+programs:
+  - name: fork_count
+    metrics:
+      counters:
+        - name: fork_count_total
+          help: "Total number of sched_process_fork events"
+          labels:
+            - name: cpu
+              size: 8
+              decoders:
+                - name: uint
+    tracepoints:
+      sched:sched_process_fork: count_fork
