@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "title": "Lab 3 — eBPF fork_count",
+    "panels": [
+      {
+        "type": "timeseries",
+        "title": "Fork rate (events/sec)",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+        "targets": [
+          {
+            "expr": "rate(fork_count_total[1m])",
+            "legendFormat": "forks/sec"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "ops"
+          }
+        }
+      },
+      {
+        "type": "stat",
+        "title": "Total forks",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+        "targets": [
+          {
+            "expr": "fork_count_total",
+            "legendFormat": "total"
+          }
+        ]
+      }
+    ],
+    "schemaVersion": 39,
+    "version": 1
+  }
+}
