@@ -117,7 +117,3 @@ sudo bash Lab_2/compare.sh --load 8
 sudo ebpf_exporter --config.dir=Lab_3/exporter --config.names=fork_count
 cd Lab_3/docker && docker compose up -d
 ```
-
-## Лицензия
-
-MIT
