@@ -1,0 +1,5 @@
+# Ежедневно в 03:00. Файл класть в /etc/cron.d/backup (chmod 644, root:root).
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+0 3 * * * backup /opt/lab1/backup.sh /srv/data 192.168.1.0/24 >> /var/log/backup/backup.log 2>&1
